@@ -63,6 +63,7 @@ export const CaseStudyUILS: React.FC = () => {
           <GithubIcon className="w-3.5 h-3.5 text-accent" />
           <span>Repository</span>
         </a>
+        {project.liveUrl && (<a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface/60 hover:bg-surface hairline-border font-mono text-xs text-primary hover:text-white transition-colors">Live Demo</a>)}
       </div>
 
       {/* Engineering Trade-Offs (Problem vs Solution) */}
