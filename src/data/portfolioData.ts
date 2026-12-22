@@ -67,7 +67,8 @@ export const flagshipProjects: ProjectData[] = [
     id: "ai-uils",
     title: "Universal Information Logging System",
     tagline: "Domain-agnostic agentic AI platform converting unstructured documents into structured records via LangGraph.",
-    repoUrl: "https://github.com/pramit1506/AI-UILS",
+    : "https://github.com/pramit1506/AI-UILS",
+    liveUrl: "https://nikarsh-ai.vercel.app",
     tags: ["LangGraph", "FastAPI", "PostgreSQL JSONB", "React 18", "TypeScript", "Docker", "Pytest", "Vitest"],
     metrics: [
       { label: "State Graph", value: "8 Nodes" },
@@ -141,6 +142,7 @@ export const flagshipProjects: ProjectData[] = [
     title: "Multi-Disease Risk Prediction Platform",
     tagline: "Hybrid clinical ML risk engine combining stacked tree ensembles, guideline scoring, and SHAP explainability.",
     repoUrl: "https://github.com/pramit1506/MDRP",
+    liveUrl: "https://mdrpsys.vercel.app",
     tags: ["XGBoost", "Random Forest", "SHAP", "Scikit-learn", "Flask", "Next.js", "Gemini 2.0 Flash", "Docker"],
     metrics: [
       { label: "CKD Held-Out", value: "99.93% ROC" },
