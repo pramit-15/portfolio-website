@@ -1,20 +1,20 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { findLocalKnowledgeAnswer } from "../data/knowledgeBase";
+import { personalInfo } from "../data/portfolioData";
 import { X, Send, Terminal, RefreshCw, Copy, Check } from "lucide-react";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
-  source?: "gemini" | "local-knowledge";
+  source?: "gemini" | "portfolio";
 }
 
 const promptChips = [
-  "Why LangGraph over linear chains?",
-  "How does 5-provider failover work?",
-  "Explain 99.93% ROC-AUC validation",
-  "Automated testing architecture?",
+  "What did Pramit build with LangGraph?",
+  "What was the AI-UILS search benchmark?",
+  "How was MDRP validated?",
+  "Which certifications does Pramit hold?",
 ];
 
 interface AiChatBubbleProps {
@@ -31,8 +31,8 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
     {
       role: "assistant",
       content:
-        "Hello. I am Pramit's AI Engineering Assistant. Ask me anything about his LangGraph agent architecture, multi-LLM failover matrix, stacked clinical ML ensembles, or 144+ automated test suites.",
-      source: "local-knowledge",
+        "Ask me about Pramit’s education, projects, skills or certifications. I’ll show relevant excerpts from his résumé.",
+      source: "portfolio",
     },
   ]);
 
@@ -84,24 +84,10 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
 
       const data = await res.json();
 
-      if (res.ok && !data.fallback && data.reply) {
-        setMessages((prev) => [
-          ...prev,
-          { role: "assistant", content: data.reply, source: "gemini" },
-        ]);
-      } else {
-        const localAnswer = findLocalKnowledgeAnswer(textToSend);
-        setMessages((prev) => [
-          ...prev,
-          { role: "assistant", content: localAnswer, source: "local-knowledge" },
-        ]);
-      }
+      if (typeof data.reply !== "string") throw new Error();
+      setMessages(prev => [...prev, { role: "assistant", content: data.reply, source: data.source }]);
     } catch {
-      const localAnswer = findLocalKnowledgeAnswer(textToSend);
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: localAnswer, source: "local-knowledge" },
-      ]);
+      setMessages(prev => [...prev, { role: "assistant", content: "Unable to connect. Please try again or open the résumé." }]);
     } finally {
       setLoading(false);
     }
@@ -128,7 +114,7 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
 
       {/* Expanded Terminal Drawer */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[92vw] sm:w-[440px] max-h-[580px] flex flex-col rounded-2xl bg-terminal-base hairline-border shadow-2xl font-mono text-xs overflow-hidden backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed bottom-6 right-6 z-50 w-[92vw] sm:w-[440px] max-h-[min(580px,90dvh)] flex flex-col rounded-2xl bg-terminal-base hairline-border shadow-2xl font-mono text-xs overflow-hidden backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-[#171717] border-b hairline-divider">
             <div className="flex items-center gap-2">
@@ -137,7 +123,7 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
                 <div className="text-white font-bold text-xs">Pramit AI Assistant</div>
                 <div className="text-[10px] text-accent flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Dual-Mode (Gemini 2.0 + Local Knowledge Engine)
+                  <a href="/Pramit-Shrivastav-Resume.pdf" download className="underline">Download résumé</a>
                 </div>
               </div>
             </div>
@@ -184,9 +170,9 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
                 </div>
 
                 {msg.role === "assistant" && (
-                  <div className="flex items-center gap-2 text-[9px] text-muted mt-1 px-1">
+                  <div className="flex items-center gap-2 flex-wrap text-[11px] text-muted mt-1 px-1">
                     <span>
-                      Engine: {msg.source === "gemini" ? "Gemini 2.0 Flash" : "Pre-Indexed Engine"}
+                      {msg.source === "gemini" ? "Résumé · Gemini 3.1 Flash-Lite" : "Portfolio"}
                     </span>
                     <span>•</span>
                     <button
@@ -205,6 +191,12 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
                         </>
                       )}
                     </button>
+                    {idx > 0 && (
+                      <a className="text-accent underline" title="Send feedback by email"
+                        href={`mailto:${personalInfo.email}?subject=Portfolio%20assistant%20feedback&body=${encodeURIComponent("My feedback:\n\nAssistant response:\n" + msg.content)}`}>
+                        Email feedback
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
@@ -213,12 +205,13 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
             {loading && (
               <div className="flex items-center gap-2 text-accent text-xs p-2">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                <span>Synthesizing architectural specifications...</span>
+                <span>Checking the résumé…</span>
               </div>
             )}
             <div ref={messagesEndRef} />
           </div>
 
+          <p className="px-4 py-1 text-[11px] text-muted">Questions go to Google Gemini. Please omit sensitive information.</p>
           {/* Input Bar */}
           <form
             onSubmit={(e) => {
@@ -228,7 +221,7 @@ export const AiChatBubble: React.FC<AiChatBubbleProps> = ({ isOpen, onClose, onO
             className="p-3 bg-[#171717] border-t hairline-divider flex items-center gap-2"
           >
             <input
-              type="text"
+              type="text" maxLength={600}
               aria-label="Ask the AI engineering assistant"
               value={input}
               onChange={(e) => setInput(e.target.value)}
