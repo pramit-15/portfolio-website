@@ -67,7 +67,7 @@ export const flagshipProjects: ProjectData[] = [
     id: "ai-uils",
     title: "Universal Information Logging System",
     tagline: "Domain-agnostic agentic AI platform converting unstructured documents into structured records via LangGraph.",
-    : "https://github.com/pramit1506/AI-UILS",
+    repoUrl: "https://github.com/pramit1506/AI-UILS",
     liveUrl: "https://nikarsh-ai.vercel.app",
     tags: ["LangGraph", "FastAPI", "PostgreSQL JSONB", "React 18", "TypeScript", "Docker", "Pytest", "Vitest"],
     metrics: [
