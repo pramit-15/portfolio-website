@@ -123,7 +123,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               Professional Summary
             </h2>
             <p className="text-primary/95 text-xs sm:text-sm leading-relaxed max-w-[72ch]">
-              Information Technology undergraduate graduating in 2027 focused on Machine Learning, Generative AI, and AI/ML engineering. Built end-to-end ML and LLM systems spanning predictive modeling, explainable AI, agentic workflows, document intelligence, REST APIs, and computer vision.
+              Information Technology undergraduate graduating in 2027, focused on machine learning and generative AI. Built end-to-end ML and LLM systems spanning predictive modeling, explainable AI, agentic workflows, document intelligence, REST APIs and computer vision.
             </p>
           </div>
 
@@ -143,9 +143,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   <span className="text-xs font-mono text-muted">FastAPI • LangGraph • PostgreSQL JSONB</span>
                 </div>
                 <ul className="list-disc list-outside ml-4 space-y-1 text-xs sm:text-sm text-primary/90">
-                  <li>Built a domain-agnostic agentic AI platform converting text/documents across 5 input channels into structured records using dynamic schema inference, entity extraction, confidence scoring, and human-in-the-loop validation.</li>
-                  <li>Engineered an 8-node LangGraph workflow with 5 tools and integrated 5 LLM providers with automated failover, rate-limit recovery, and two-tier routing across finance, healthcare, HR, support, and legal domains.</li>
-                  <li>Designed a PostgreSQL/JSONB architecture to scale from 100K+ to millions of records and exposed 18 REST APIs; built React/TypeScript UI and validated the full stack with 77 automated tests.</li>
+                  <li>Built a domain-agnostic AI platform that converts five input channels into structured records through schema inference, entity extraction, confidence scoring and human-in-the-loop validation.</li>
+                  <li>Engineered an 8-node LangGraph workflow with five tools, two-tier routing and automated failover across OpenRouter, Gemini and Groq, with optional local Ollama.</li>
+                  <li>Built a FastAPI/PostgreSQL/JSONB backend with 23 declared HTTP endpoints and a React/TypeScript UI; a local benchmark achieved 212 ms p95 search over 10,000 synthetic records at eight concurrent requests.</li>
                 </ul>
               </div>
 
@@ -158,9 +158,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   <span className="text-xs font-mono text-muted">XGBoost • Random Forest • SHAP • Gemini 2.0</span>
                 </div>
                 <ul className="list-disc list-outside ml-4 space-y-1 text-xs sm:text-sm text-primary/90">
-                  <li>Engineered a multi-disease ML risk prediction platform across 27,193 records using stacked XGBoost + Random Forest + Logistic Regression ensembles for Heart Disease, Diabetes, CKD, and health-marker risk.</li>
-                  <li>Implemented feature engineering, RandomizedSearchCV + Stratified 5-Fold CV, and held-out evaluation; achieved 99.93% ROC-AUC on held-out CKD data and 99.81% mean CV ROC-AUC for heart disease.</li>
-                  <li>Built a 60% clinical scoring + 40% ML hybrid risk engine with SHAP explanations; integrated Gemini PDF biomarker extraction, Flask REST APIs, Clerk JWT, PostgreSQL, Docker, 67 backend tests, and Playwright E2E testing.</li>
+                  <li>Built a cardiovascular, diabetes and kidney disease risk prediction system; worked with four datasets totaling 27,193 records.</li>
+                  <li>Trained a stacked XGBoost, Random Forest and Logistic Regression ensemble using RandomizedSearchCV and stratified 5-fold cross-validation; combined 60% clinical and 40% ML scoring with SHAP explanations.</li>
+                  <li>Developed a Next.js, TypeScript and Flask app with Clerk JWT authentication and Gemini PDF extraction with OpenRouter and regex fallbacks; included 72 parameterized backend test cases and Playwright E2E tests.</li>
                 </ul>
               </div>
 
